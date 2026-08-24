@@ -1,0 +1,23 @@
+.contacts__card {
+  border-radius: var(--radius-lg);
+  padding: clamp(1.6rem, 4vw, 2.75rem);
+  text-align: left;
+}
+
+.contacts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.contacts__hint {
+  margin-top: 1.1rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.contacts__hint code {
+  color: var(--color-accent);
+  font-size: 0.85em;
+}

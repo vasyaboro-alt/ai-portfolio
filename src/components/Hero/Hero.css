@@ -1,0 +1,206 @@
+.hero {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+  padding-bottom: clamp(3.5rem, 8vw, 5.5rem);
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  align-items: center;
+}
+
+.hero__grid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 5vw, 3.35rem);
+  font-weight: 800;
+  max-width: 16ch;
+  margin-bottom: 1rem;
+}
+
+.hero__subtitle {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--color-silver);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  max-width: 36rem;
+}
+
+.hero__lead {
+  color: var(--color-text-muted);
+  max-width: 34rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.hero__visual {
+  position: relative;
+}
+
+.hero-panel {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-panel__glow {
+  position: absolute;
+  inset: 8% 10%;
+  background: radial-gradient(circle, rgba(75, 163, 199, 0.35), transparent 70%);
+  filter: blur(28px);
+  z-index: 0;
+}
+
+.hero-panel__frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1.05 / 1;
+  border-radius: 28px;
+  border: 1px solid var(--color-border-strong);
+  background:
+    linear-gradient(160deg, rgba(18, 54, 84, 0.9), rgba(7, 26, 45, 0.95)),
+    var(--color-bg-deep);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.hero-panel__mesh {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(242, 245, 247, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 245, 247, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.55;
+  mask-image: radial-gradient(circle at 60% 40%, black, transparent 75%);
+}
+
+.hero-panel__beam {
+  position: absolute;
+  inset: -20% 20% auto;
+  height: 55%;
+  background: linear-gradient(
+    180deg,
+    rgba(200, 220, 235, 0.22),
+    transparent 70%
+  );
+  transform: skewX(-18deg);
+  animation: beam-shift 8s var(--ease) infinite alternate;
+}
+
+.hero-panel__orbit {
+  position: absolute;
+  border: 1px solid rgba(75, 163, 199, 0.28);
+  border-radius: 50%;
+}
+
+.hero-panel__orbit--a {
+  width: 68%;
+  height: 68%;
+  top: 16%;
+  left: 16%;
+  animation: orbit-spin 18s linear infinite;
+}
+
+.hero-panel__orbit--b {
+  width: 42%;
+  height: 42%;
+  top: 29%;
+  left: 29%;
+  border-style: dashed;
+  animation: orbit-spin 12s linear infinite reverse;
+}
+
+.hero-panel__core {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(46%, 180px);
+  aspect-ratio: 1;
+  border-radius: 24px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 0.2rem;
+  background: linear-gradient(145deg, #1a4668, #0a243a);
+  border: 1px solid rgba(75, 163, 199, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.hero-panel__core span {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-panel__core strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.hero-panel__chip {
+  position: absolute;
+  z-index: 2;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background: rgba(7, 26, 45, 0.78);
+  border: 1px solid var(--color-border-strong);
+  backdrop-filter: blur(8px);
+}
+
+.hero-panel__chip--1 {
+  top: 14%;
+  left: 8%;
+}
+
+.hero-panel__chip--2 {
+  top: 22%;
+  right: 8%;
+}
+
+.hero-panel__chip--3 {
+  bottom: 16%;
+  left: 18%;
+}
+
+@keyframes beam-shift {
+  from {
+    transform: skewX(-18deg) translateX(-8%);
+    opacity: 0.7;
+  }
+  to {
+    transform: skewX(-12deg) translateX(10%);
+    opacity: 1;
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-panel__beam,
+  .hero-panel__orbit--a,
+  .hero-panel__orbit--b {
+    animation: none;
+  }
+}

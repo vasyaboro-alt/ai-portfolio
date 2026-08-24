@@ -1,0 +1,53 @@
+.about__grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.about__intro,
+.about__list {
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.about__role {
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.about__intro p {
+  color: var(--color-text-muted);
+}
+
+.about__list-title {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.about__list ul {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.about__list li {
+  position: relative;
+  padding-left: 1.15rem;
+  color: var(--color-text-muted);
+}
+
+.about__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-glow);
+}
+
+@media (min-width: 800px) {
+  .about__grid {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
