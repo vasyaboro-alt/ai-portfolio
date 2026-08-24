@@ -9,26 +9,12 @@ import type { Certificate } from '../types'
 export const certificates: Certificate[] = [
   {
     id: 'c1',
-    image: null, // ← заменить: 'images/certificates/cert-01.jpg'
-    courseName: 'Место для названия курса',
-    organization: 'Место для организации',
-    year: '—',
-  },
-  {
-    id: 'c2',
-    image: null,
-    courseName: 'Место для названия курса',
-    organization: 'Место для организации',
-    year: '—',
-  },
-  {
-    id: 'c3',
-    image: null,
-    courseName: 'Место для названия курса',
-    organization: 'Место для организации',
-    year: '—',
+    image: 'images/certificates/gpt-agents-ai-bots.png',
+    courseName: 'GPT-агенты и AI-боты',
+    organization: 'Школа SMM и нейросетей',
+    year: '2026',
   },
 ]
 
 export const certificatesIntro =
-  'Прохожу обучение и развиваю навыки в работе с нейросетями, визуальным контентом и современной разработкой. Здесь будут размещены подтверждённые сертификаты.'
+  'Прохожу обучение и развиваю навыки в работе с нейросетями, визуальным контентом и современной разработкой. Здесь — подтверждённые сертификаты.'
