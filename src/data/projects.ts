@@ -30,12 +30,17 @@ export const projects: Project[] = [
     id: 'pdf-guide-creator',
     title: 'PDF Guide Creator',
     description: 'Готовое приложение для создания PDF-гайдов.',
-    features: ['Создание PDF-гайдов', 'Удобный рабочий процесс'],
-    technologies: ['JavaScript', 'Python'],
+    features: [
+      'Текст обложки и гайда',
+      'Загрузка фона и логотипов',
+      'Превью страниц',
+      'Сохранение и печать PDF',
+    ],
+    technologies: ['JavaScript'],
     status: 'ready',
-    image: null,
+    image: 'images/projects/pdf-guide.png',
     details:
-      'Инструмент для подготовки PDF-гайдов. Детальное описание функций и стека можно дополнить при публикации рабочей версии.',
+      'Приложение для создания PDF-гайдов: настройка обложки, загрузка изображений и логотипов, превью и экспорт в PDF.',
   },
   {
     id: 'mental-fitness',
