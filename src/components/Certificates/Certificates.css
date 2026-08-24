@@ -36,16 +36,62 @@
   overflow: hidden;
   background: rgba(7, 26, 45, 0.45);
   padding-bottom: 1rem;
+  color: inherit;
+  text-align: left;
+}
+
+.cert-card--button {
+  display: block;
+  width: 100%;
+  padding: 0 0 1rem;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.cert-card--button:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card);
 }
 
 .cert-card__media {
+  position: relative;
   margin-bottom: 0.85rem;
+  background: #051525;
 }
 
 .cert-card__media img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+.cert-card__zoom {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background: rgba(7, 26, 45, 0.82);
+  border: 1px solid var(--color-border-strong);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+
+.cert-card--button:hover .cert-card__zoom,
+.cert-card--button:focus-visible .cert-card__zoom {
+  opacity: 1;
 }
 
 .cert-card h3,
@@ -70,6 +116,78 @@
   margin-top: 0.35rem;
 }
 
+.cert-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.cert-lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(2, 10, 20, 0.86);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.cert-lightbox__panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1100px);
+  max-height: 94vh;
+  overflow: auto;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, #0d2c48, #071a2d 70%);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-soft);
+  padding: 1rem;
+}
+
+.cert-lightbox__close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: rgba(7, 26, 45, 0.9);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.cert-lightbox__media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  background: #f2f5f7;
+}
+
+.cert-lightbox__media img {
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  display: block;
+  margin-inline: auto;
+}
+
+.cert-lightbox__info h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+
+.cert-lightbox__info p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
 @media (min-width: 720px) {
   .certificates__banner {
     grid-template-columns: auto 1fr;
@@ -84,5 +202,11 @@
 @media (min-width: 980px) {
   .certificates__grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-card--button:hover {
+    transform: none;
   }
 }
