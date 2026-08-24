@@ -47,11 +47,21 @@ npx tsc -b
 
 ## Публикация через GitHub Pages
 
-1. Создайте репозиторий на GitHub и запушьте проект.
-2. В `vite.config.ts` укажите имя репозитория (`repoName` / `base`).
-3. В настройках репозитория: **Settings → Pages → Source → GitHub Actions**.
-4. Workflow уже лежит в `.github/workflows/deploy.yml`.
-5. После `git push` в ветку `main` сайт соберётся и опубликуется автоматически.
+Сайт для Pages лежит в папке `docs/` (готовая сборка Vite).
+
+1. В `vite.config.ts` указано имя репозитория: `repoName = 'ai-portfolio'`.
+2. Соберите и обновите `docs/`:
+   ```bash
+   npx vite build
+   # скопируйте содержимое dist/ в docs/ и добавьте файл docs/.nojekyll
+   ```
+3. В настройках репозитория: **Settings → Pages**:
+   - **Source:** Deploy from a branch
+   - **Branch:** `main`
+   - **Folder:** `/docs`  ← важно, не `/ (root)`
+4. Сайт: `https://vasyaboro-alt.github.io/ai-portfolio/`
+
+Если оставить Folder = `/ (root)`, GitHub отдаст исходный `index.html` и страница будет белой.
 
 ## Где добавлять контент
 
