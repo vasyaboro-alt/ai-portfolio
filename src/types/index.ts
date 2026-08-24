@@ -52,6 +52,9 @@ export interface Service {
 
 export interface ContactConfig {
   telegramUrl: string
+  /** Ссылка на Telegram-канал (отдельно от личных сообщений) */
+  telegramChannelUrl: string
+  telegramChannelLabel: string
   vkUrl: string
   email: string
   siteName: string

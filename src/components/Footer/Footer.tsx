@@ -33,6 +33,15 @@ export function Footer() {
               Telegram
             </a>
           ) : null}
+          {contacts.telegramChannelUrl ? (
+            <a
+              href={contacts.telegramChannelUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {contacts.telegramChannelLabel}
+            </a>
+          ) : null}
           {contacts.vkUrl ? (
             <a href={contacts.vkUrl} target="_blank" rel="noopener noreferrer">
               <VkIcon />

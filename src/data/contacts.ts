@@ -8,9 +8,11 @@ import type { ContactConfig } from '../types'
 export const contacts: ContactConfig = {
   siteName: 'Бородулин Василий',
   tagline: 'AI-специалист и вайбкодер',
-  telegramUrl: '', // например: 'https://t.me/username'
+  telegramUrl: 'https://t.me/mole_6249',
+  telegramChannelUrl: 'https://t.me/NeyroIlluzii',
+  telegramChannelLabel: 'Канал «НейроИллюзии»',
   vkUrl: '', // например: 'https://vk.com/username'
-  email: '', // например: 'mail@example.com'
+  email: 'vasya.boro@gmail.com',
 }
 
 export const navItems = [

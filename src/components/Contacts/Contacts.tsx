@@ -1,4 +1,4 @@
-import { Mail, Send } from 'lucide-react'
+import { Mail, Megaphone, Send } from 'lucide-react'
 import { contacts } from '../../data/contacts'
 import { useReveal } from '../../hooks/useReveal'
 import { Button } from '../ui/Button'
@@ -18,6 +18,7 @@ function VkIcon() {
 export function Contacts() {
   const { ref, visible } = useReveal<HTMLElement>()
   const hasTelegram = Boolean(contacts.telegramUrl)
+  const hasChannel = Boolean(contacts.telegramChannelUrl)
   const hasVk = Boolean(contacts.vkUrl)
   const hasEmail = Boolean(contacts.email)
 
@@ -41,29 +42,26 @@ export function Contacts() {
                 <Send size={18} aria-hidden />
                 Telegram
               </Button>
-            ) : (
-              <Button className="is-disabled" disabled aria-disabled>
-                <Send size={18} aria-hidden />
-                Telegram — ссылка скоро
+            ) : null}
+
+            {hasChannel ? (
+              <Button
+                variant="secondary"
+                asLink
+                href={contacts.telegramChannelUrl}
+                external
+              >
+                <Megaphone size={18} aria-hidden />
+                {contacts.telegramChannelLabel}
               </Button>
-            )}
+            ) : null}
 
             {hasVk ? (
               <Button variant="secondary" asLink href={contacts.vkUrl} external>
                 <VkIcon />
                 VK
               </Button>
-            ) : (
-              <Button
-                variant="secondary"
-                className="is-disabled"
-                disabled
-                aria-disabled
-              >
-                <VkIcon />
-                VK — ссылка скоро
-              </Button>
-            )}
+            ) : null}
 
             {hasEmail ? (
               <Button
@@ -77,7 +75,7 @@ export function Contacts() {
             ) : null}
           </div>
 
-          {!hasTelegram && !hasVk && !hasEmail ? (
+          {!hasTelegram && !hasChannel && !hasVk && !hasEmail ? (
             <p className="contacts__hint">
               Контакты можно указать в файле <code>src/data/contacts.ts</code>.
             </p>
