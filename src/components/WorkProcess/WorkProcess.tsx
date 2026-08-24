@@ -24,7 +24,7 @@ export function WorkProcess() {
           {workSteps.map((step) => (
             <li key={step.step} className="process-step glass">
               <span className="process-step__num" aria-hidden>
-                {String(step.step).padStart(2, '0')}
+                {step.step}
               </span>
               <div>
                 <h3>{step.title}</h3>
