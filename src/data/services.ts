@@ -36,6 +36,12 @@ export const services: Service[] = [
     icon: 'app',
   },
   {
+    id: 'mobile-apps',
+    title: 'Создание мобильных приложений',
+    description: 'Разработка мобильных приложений под задачи пользователя.',
+    icon: 'smartphone',
+  },
+  {
     id: 'mvp',
     title: 'MVP',
     description: 'Быстрое создание работающего прототипа для проверки идеи.',

@@ -5,6 +5,7 @@ import {
   Image,
   LayoutTemplate,
   Rocket,
+  Smartphone,
   Video,
   type LucideIcon,
 } from 'lucide-react'
@@ -18,6 +19,7 @@ const iconMap: Record<string, LucideIcon> = {
   video: Video,
   layout: LayoutTemplate,
   app: AppWindow,
+  smartphone: Smartphone,
   rocket: Rocket,
   bot: Bot,
 }
