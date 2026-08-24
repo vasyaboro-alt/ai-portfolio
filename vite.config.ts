@@ -2,14 +2,18 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 /**
- * GitHub Pages base path
- * ---------------------------------------------------------------------------
- * Имя репозитория нужно только для production-сборки (GitHub Pages).
- * Локально (`npm run dev`) сайт открывается с корня: http://127.0.0.1:5173/
+ * Сборка публикуется в папку docs/ на ветке main.
+ * Пока в GitHub Pages выбран Folder = / (root), сайт открывается как:
+ *   https://vasyaboro-alt.github.io/ai-portfolio/docs/
+ * Локально (`npm run dev`) base = '/'.
  */
-const repoName = 'ai-portfolio'
+const pagesBase = '/ai-portfolio/docs/'
 
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: command === 'build' && repoName ? `/${repoName}/` : '/',
+  base: command === 'build' ? pagesBase : '/',
+  build: {
+    outDir: 'docs',
+    emptyOutDir: true,
+  },
 }))
